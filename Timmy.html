@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Battlefield 6</title>
+
+<style>
+    body {
+        text-align: center;
+        background-image: url('Timmyrob.gif');
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: cover;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    /* ---------- POP TITLE ANIMATIONS (unchanged) ---------- */
+    @keyframes bubblePop {
+        0%   { transform: scale(0.1); opacity: 0; }
+        50%  { transform: scale(1.6); opacity: 1; }
+        70%  { transform: scale(0.85); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes fireBurst {
+        0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+        100% { transform: translate(var(--x), var(--y)) scale(0.1); opacity: 0; }
+    }
+
+    .title-container {
+        position: relative;
+        display: inline-block;
+        margin-top: 40px;
+        animation: bubblePop 0.7s ease-out;
+    }
+
+    h1 {
+        background-color: black;
+        color: white;
+        padding: 20px 50px;
+        font-size: 300%;
+        border-radius: 20px;
+        margin: 0;
+    }
+
+    .spark {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        background: radial-gradient(circle, #ffea75, #ff8a00, #ff0000);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: fireBurst 0.9s ease-out forwards;
+    }
+
+    .s1 { --x: -80px;  --y: -200px; animation-delay: 0.05s; }
+    .s2 { --x:  40px; --y: -240px; animation-delay: 0.1s; }
+    .s3 { --x: 110px; --y: -210px; animation-delay: 0.03s; }
+    .s4 { --x: -150px; --y: -150px; animation-delay: 0.08s; }
+    .s5 { --x:  150px; --y: -150px; animation-delay: 0.12s; }
+    .s6 { --x: -80px;  --y: -100px; animation-delay: 0.04s; }
+    .s7 { --x:  80px;  --y: -100px; animation-delay: 0.09s; }
+    .s8 { --x: 0px;    --y: -260px; animation-delay: 0.06s; }
+
+    /* ---------- BUTTON NEW CLICK EFFECT ANIMATION ---------- */
+    @keyframes buttonClick {
+        0%   { transform: scale(1); box-shadow: 0 0 10px rgba(255,120,0,0.5); }
+        40%  { transform: scale(0.93); box-shadow: 0 0 20px rgba(255,160,0,0.9); }
+        100% { transform: scale(1); box-shadow: 0 0 10px rgba(0,0,0,0.4); }
+    }
+
+    /* ---------- NEW BIGGER BUTTONS ---------- */
+    .menu-btn {
+        background-color: #1a1a1a;
+        color: white;
+        border: 2px solid #444;
+        padding: 25px 35px;              /* BIGGER BUTTONS */
+        margin: 20px auto;
+        display: block;
+        width: 260px;                    /* BIGGER WIDTH */
+        font-size: 22px;                 /* BIGGER TEXT */
+        cursor: pointer;
+        border-radius: 15px;
+        transition: 0.25s;
+        box-shadow: 0px 0px 12px rgba(0,0,0,0.6);
+    }
+
+    .menu-btn:hover {
+        background-color: #e7e7e7;
+        color: black;
+        border-color: black;
+        transform: scale(1.08);
+        box-shadow: 0px 0px 20px rgba(255,255,255,0.8);
+    }
+
+    /* CLICK EFFECT TRIGGER */
+    .menu-btn:active {
+        animation: buttonClick 0.25s ease-out;
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- Title -->
+<div class="title-container">
+    <h1>Battlefield 6</h1>
+
+    <!-- Sparks -->
+    <div class="spark s1"></div>
+    <div class="spark s2"></div>
+    <div class="spark s3"></div>
+    <div class="spark s4"></div>
+    <div class="spark s5"></div>
+    <div class="spark s6"></div>
+    <div class="spark s7"></div>
+    <div class="spark s8"></div>
+</div>
+
+<!-- BUTTONS (stacked) -->
+<button class="menu-btn" onclick="window.location.href='knapp.html';">Info</button>
+<button class="menu-btn" onclick="window.location.href='knapp2.html';">Gameplay</button>
+<button class="menu-btn" onclick="window.location.href='knapp3.html';">Tutorial</button>
+
+</body>
+</html>
